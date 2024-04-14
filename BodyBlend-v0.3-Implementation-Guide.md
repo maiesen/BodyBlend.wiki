@@ -127,7 +127,7 @@ However realistically you will need more than that. Below is a configuration use
 ]}
 ```
 
-\*\*In order to find which index to use, you can check the tables found [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/blob/main/RoR2_SotV%20Blender%20Scripts/SotVSurvivorRenderIndexes.txt) under `Renderers`. When counting the renderer indices, skip the ones that doesn't exist in display model. For example, `MageMesh` is index 3 because `Fire, JetsL, JetsR, FireRing` do not exist in display model (7 - 4 = 3).
+\*\*In order to find which index to use, you can check the tables found [here](https://github.com/RuneFox237/RoR2SotVBlenderScripts/blob/main/RoR2_SotV%20Blender%20Scripts/SotVSurvivorRenderIndexes.txt). When counting the renderer indices, skip the ones that doesn't exist in display model. For example, `MageMesh` is index 3 because `Fire, JetsL, JetsR, FireRing` do not exist in display model (7 - 4 = 3).
 
 \*\*Each keyframe value is constructed like Unity Keyframe. You can see how to use it here: [Keyframe Constructor](https://docs.unity3d.com/ScriptReference/Keyframe-ctor.html)
 - `[time, value]`
