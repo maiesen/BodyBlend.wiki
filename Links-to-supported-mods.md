@@ -15,3 +15,5 @@ Required: https://thunderstore.io/package/Maiesen/BodyBlend/
   - Support BodyBlend on **Breasts** and **Belly**.
 - https://thunderstore.io/package/FlyreoD/Jester_Commando/
   - Support BodyBlend on **Belly** and **Butt**.
+- https://thunderstore.io/package/Maiesen/Cowmamdo_Skin/
+  - Support BodyBlend on **Breasts**, **Belly**, (and **Balls**).
