@@ -4,7 +4,7 @@ Required: https://thunderstore.io/package/Maiesen/BodyBlend/
 - https://thunderstore.io/package/Maiesen/Future_of_Heresy/
   - Affect **Breasts** and **Belly**. Can configure additional parts.
 - https://thunderstore.io/package/RuneFox237/SuspiciousTentacle/
-  - Affect **Belly**. Can configure additional parts.
+  - Affect **Belly**. Can configure additional parts in BodyBlend mod settings.
 - https://thunderstore.io/package/OkIGotIt/Her_Burden/
   - Affect **Breasts**.
 
