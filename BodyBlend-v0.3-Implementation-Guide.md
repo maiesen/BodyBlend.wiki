@@ -188,6 +188,71 @@ namespace YOURMOD
 				return (bool)_enabled;
 			}
 		}
+
+		// Auto configuration for all loaded body parts.
+
+		// Set the default values you want for the part configs.
+		private static Dictionary<string, float> DefaultPartInfluences = new Dictionary<string, float>()
+		{
+			{ "Belly", 50f },
+			{ "Breasts", 50f },
+		};
+
+		protected static Dictionary<string, ConfigEntry<float>> PartInfluences = new Dictionary<string, ConfigEntry<float>>();
+
+		// Call this during Start() to hook to BodyBlend after loading all config files.
+		public static void HookBodyBlend(ConfigFile config)
+		{
+			BodyBlendPlugin.AfterBodyBlendLoaded += () =>
+			{
+				CreateBodyBlendConfig(config);
+			};
+		}
+
+		// These are for setting up config (and with RiskOfOptions)
+		public static void CreateBodyBlendConfig(ConfigFile config)
+		{
+			foreach(var item in DefaultPartInfluences)
+			{
+				CreatePartConfig(config, item.Key, item.Value);
+			}
+			foreach(var part in BodyBlendPlugin.GetBodyBlendParts())
+			{
+				if (PartInfluences.ContainsKey(part)) continue;
+				CreatePartConfig(config, part, 0f);
+			}
+		}
+
+		public static void CreatePartConfig(ConfigFile config, string part, float defaultInfluence)
+		{
+			// Make any adjustment to your config name/description here.
+			var name = "Item Name";
+			var influenceConfig = config.Bind<float>(
+					"(BodyBlend) " + name,
+					$"{part} Influence", defaultInfluence,
+					$"Determine how much \"{part}\" will get influenced by {name}.\n" +
+					$"Default: {defaultInfluence:0}"
+				);
+			ModSettingsManager.AddOption(
+				new SliderOption(influenceConfig, new SliderConfig { min = 0f, max = 100f })
+			);
+
+			PartInfluences[part] = influenceConfig;
+		}
+
+		// Auto configuration done.
+
+		// For Fetching the config values
+		public static ICollection<string> GetParts()
+		{
+			return PartInfluences.Keys;
+		}
+
+		public static float GetInfluence(string part)
+		{
+			// Percentage -> Need to always be divided by 100.
+			return PartInfluences[part].Value / 100f;
+		}
 	}
 
 	// Extension methods for easier call to BodyBlend API.
@@ -211,6 +276,26 @@ namespace YOURMOD
 		private static BodyBlendController GetBodyBlendController(this CharacterBody body)
 		{
 			return body.modelLocator.modelTransform.gameObject.GetComponent<BodyBlendController>();
+		}
+	}
+}
+```
+
+Here is an example of how to use the configurations:
+```C#
+// Set values based on config
+private static void SetBlendValues(CharacterBody body, float value, float mult, string token)
+{
+	foreach (var part in BodyBlendCompatibility.GetParts())
+	{
+		float influence = BodyBlendCompatibility.GetInfluence(part);
+		if (influence > 0.0001f)
+		{
+			body.SetBlendValue(part, value * influence * mult, token);
+		}
+		else
+		{
+			body.RemoveBlend(part, token);
 		}
 	}
 }
