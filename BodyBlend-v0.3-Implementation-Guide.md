@@ -50,7 +50,10 @@ However realistically you will need more than that. Below is a configuration use
 
 ```jsonc
 // MAIESEN_SKIN_STEAMPUNKLOADERSKIN_NAME.json
-{"parts":[
+{
+  // Name of the skin that will show up in the in-game BodyBlend settings menu.
+　"skinName": "Steampunk Loader",
+　"parts":[
   {
     // Name of the body part to control. Currently other mods use "Belly" and "Breasts".
     "name": "Belly",
