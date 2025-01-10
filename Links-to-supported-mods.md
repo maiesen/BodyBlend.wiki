@@ -10,10 +10,14 @@ Required: https://thunderstore.io/package/Maiesen/BodyBlend/
 
 # Skin Mods
 - https://thunderstore.io/package/Maiesen/Plague_Artificer_Skin/
-  - Support BodyBlend on **Breasts** and **Belly**.
+  - Supports BodyBlend on **Breasts** and **Belly**.
+- https://thunderstore.io/package/FlyreoD/Witch_Artificer/
+  - Supports BodyBlend on **Breasts**, **Belly** and **Butt**.
 - https://thunderstore.io/package/Maiesen/Steampunk_Loader_Skin/
-  - Support BodyBlend on **Breasts** and **Belly**.
+  - Supports BodyBlend on **Breasts** and **Belly**.
+- https://thunderstore.io/package/ValRend/ThiccLoader/
+  - Supports BodyBlend on **Breasts**, **Belly** and **Butt**.
 - https://thunderstore.io/package/FlyreoD/Jester_Commando/
-  - Support BodyBlend on **Belly** and **Butt**.
+  - Supports BodyBlend on **Belly** and **Butt**.
 - https://thunderstore.io/package/Maiesen/Cowmamdo_Skin/
-  - Support BodyBlend on **Breasts**, **Belly**, (and **Balls**).
+  - Supports BodyBlend on **Breasts**, **Belly**, (and **Balls**).
